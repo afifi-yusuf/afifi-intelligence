@@ -28,6 +28,11 @@ export const NOW: { title: string; text: string; href?: string }[] = [
     href: 'https://futureprinciple.com',
   },
   {
+    title: 'LoRA-Space',
+    text: 'Building LoRA-Space Optimization, a benchmark of frontier models as optimizers in LoRA weight space.',
+    href: 'https://loraspace.org',
+  },
+  {
     title: 'Warply',
     text: 'Building an open-source control plane for AI endpoints: launch, observe, and optimize OpenAI-compatible serving on GPUs.',
     href: 'https://warply.ai',
