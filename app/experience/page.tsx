@@ -4,7 +4,7 @@ import { EDUCATION, EXPERIENCE, TEACHING } from '@/lib/content'
 
 export const metadata: Metadata = {
   title: 'Experience',
-  description: 'Work, education, and teaching: Principle, Amazon Prime Video, Angel Lane Partners, UC Berkeley, UCL.',
+  description: 'Work, education, and teaching: Future Principle, Amazon Prime Video, Angel Lane Partners, UC Berkeley, UCL.',
   alternates: { canonical: '/experience' },
 }
 

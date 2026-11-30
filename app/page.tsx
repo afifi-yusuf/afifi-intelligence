@@ -29,7 +29,7 @@ export default function AboutPage() {
                 on agent efficiency for production workloads, advised by{' '}
                 <A href="https://people.eecs.berkeley.edu/~akcheung/">Alvin Cheung</A>, and I&apos;m a
                 research fellow at{' '}
-                <A href="https://futureprinciple.com">Principle</A>, where I work on RL post-training
+                <A href="https://futureprinciple.com">Future Principle</A>, where I work on RL post-training
                 in prediction market environments.
               </p>
               <p>

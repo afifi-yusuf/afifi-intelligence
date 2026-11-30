@@ -23,7 +23,7 @@ export const NOW: { title: string; text: string; href?: string }[] = [
     href: 'https://sky.cs.berkeley.edu',
   },
   {
-    title: 'Principle',
+    title: 'Future Principle',
     text: 'Research fellow working on RL post-training in prediction market environments, using adversarial multi-actor simulation for strategic decision-making.',
     href: 'https://futureprinciple.com',
   },
@@ -47,6 +47,29 @@ export type Publication = {
 
 export const PUBLICATIONS: Publication[] = [
   {
+    title: 'System Optimizations for Cost-Efficient Agent Harnesses',
+    authors: [
+      'Jongseok Park',
+      'Jiaxiang Yu',
+      'Eric Zhou',
+      'Tony Hong',
+      'Sunga Kim',
+      'Yusuf Afifi',
+      'Ian Wong',
+      'Ion Stoica',
+      'Alvin Cheung',
+    ],
+    venue: 'Under review at MLSys',
+    summary:
+      'Harness choices such as system prompts and tools barely move task accuracy but can change the cost of an agent run by up to 2.6× on the same model and task. We trace where cost accumulates and build Agency, a harness interposition platform that works with existing harnesses like Claude Code and Codex. Its optimizations cut agent cost by up to 35% without losing accuracy.',
+    note: 'Work done in the Sky Computing Lab. My part: self-context-editing tools and block-level compaction (54% lower cost per run on Oolong).',
+    links: [
+      { label: 'arXiv', href: 'https://arxiv.org/abs/2611.12122' },
+      { label: 'pdf', href: 'https://arxiv.org/pdf/2611.12122' },
+      { label: 'code', href: 'https://github.com/agency-project/agency' },
+    ],
+  },
+  {
     title: 'Do Your Own Research: Learning to Forecast by Learning to Search',
     authors: [
       'Yusuf Afifi',
@@ -59,7 +82,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'NeurIPS 2026 Workshop on Foundation Models for Temporal Systems (FMTS)',
     summary:
       'RLVR with web search in the loop for prediction market forecasting. An agentic environment built from 2,100+ resolved Polymarket questions, where the model gathers its own evidence behind leak filters; single-epoch GRPO on Qwen3.5-35B-A3B with a Brier-score reward cuts calibration error (ECE) 31% and searches per rollout from 3.8 to 2.25, and outperforms four frontier models, including Claude Opus 4.5, at about 5% of its inference cost.',
-    note: 'Work done at Principle.',
+    note: 'Work done at Future Principle.',
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2610.01955' },
       { label: 'pdf', href: 'https://arxiv.org/pdf/2610.01955' },
@@ -83,12 +106,22 @@ export const PROJECTS: Project[] = [
     subtitle: 'Running, profiling, and debugging AI agent workflows',
     description:
       'Open-source platform from the Berkeley Sky Computing Lab for running concurrent agents across harnesses (Claude Code, Codex, OpenCode) and models (OpenAI, Anthropic, vLLM). Live view of model requests and tool calls, pause and resume, replay and mock-LLM testing, and a critical-path profiler across LLM, tool, and system time.',
-    note: 'Part of my Sky Lab research, advised by Alvin Cheung.',
+    note: 'Part of my Sky Lab research, advised by Alvin Cheung. I built self-context-editing tools that let agents list, read, rewrite, and revert blocks of their own context, and benchmarked Agency on C-to-Rust translation of SQLite for DARPA TRACTOR (30% fewer tokens than earlier translations).',
     tags: ['Agents', 'Profiling', 'Open source'],
     links: [
+      { label: 'paper', href: 'https://arxiv.org/abs/2611.12122' },
       { label: 'code', href: 'https://github.com/agency-project/agency' },
       { label: 'blog', href: 'https://www.linkedin.com/pulse/introducing-agency-alvin-cheung-hd8xc/' },
     ],
+  },
+  {
+    title: 'LoRA-Space Optimization',
+    subtitle: 'Frontier models as optimizers in LoRA weight space',
+    description:
+      'A benchmark that asks frontier models to improve a small model by editing its LoRA weights directly. The best optimizer lifts Qwen3.5-0.8B from 8.0% to 62.0% on a 200-question MATH-500 subset in 30 minutes, against 56.8% after 20.3 hours of unconstrained weight-space programming.',
+    note: 'In progress, at the Sky Computing Lab.',
+    tags: ['LoRA', 'Benchmarks', 'Optimization'],
+    links: [{ label: 'site', href: 'https://loraspace.org' }],
   },
   {
     title: 'Warply',
@@ -126,7 +159,7 @@ export const PROJECTS: Project[] = [
     subtitle: 'Accessibility karaoke for Windows',
     description:
       'Offline karaoke app built with Intel and the National Autistic Society for speech development in neurodiverse students. I owned the speech model: real-time, fully offline Whisper, exported to ONNX and quantized to INT8 with OpenVINO, running on the Intel NPU at 88% less energy per inference than CPU. Distributed to UK schools.',
-    note: 'The first education app optimized for NPUs, and featured by Intel.',
+    note: 'A UCL × Intel project supervised by Dean Mohamedally. The first education app optimized for NPUs, and featured by Intel.',
     tags: ['React Native', 'Whisper', 'OpenVINO'],
     links: [
       {
@@ -216,7 +249,7 @@ export type Role = {
 export const EXPERIENCE: Role[] = [
   {
     title: 'Research Fellow',
-    org: 'Principle',
+    org: 'Future Principle',
     dates: '2026 – present',
     place: 'San Francisco',
     description:

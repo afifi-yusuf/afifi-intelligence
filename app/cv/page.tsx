@@ -8,7 +8,7 @@ import { RESUME_PDF_DOWNLOAD, RESUME_PDF_HREF } from '@/lib/resume'
 export const metadata: Metadata = {
   title: 'CV',
   description:
-    'CV of Yusuf Afifi: MEng EECS at UC Berkeley, research fellow at Principle, previously Amazon Prime Video and Angel Lane Partners.',
+    'CV of Yusuf Afifi: MEng EECS at UC Berkeley, research fellow at Future Principle, previously Amazon Prime Video and Angel Lane Partners.',
   alternates: { canonical: '/cv' },
 }
 

@@ -5,7 +5,7 @@ import { HACKATHONS, PROJECTS } from '@/lib/content'
 export const metadata: Metadata = {
   title: 'Projects',
   description:
-    'Projects and research by Yusuf Afifi: Agency, Warply, IntelliTrade, ReadingStar, Petals, PolyWhisper, and ML for fluid dynamics, plus hackathon builds PolyBans, Grok Earth, and StarPlex.',
+    'Projects and research by Yusuf Afifi: Agency, LoRA-Space Optimization, Warply, IntelliTrade, ReadingStar, Petals, PolyWhisper, and ML for fluid dynamics, plus hackathon builds PolyBans, Grok Earth, and StarPlex.',
   alternates: { canonical: '/projects' },
 }
 
