@@ -10,6 +10,7 @@ import {
   READING,
   SKILLS,
   TEACHING,
+  TEACHING_NOTE,
 } from './content'
 
 const lines = (items: string[]) => items.map(s => `- ${s}`).join('\n')
@@ -32,7 +33,7 @@ ${lines(EXPERIENCE.map(r => `${r.title}, ${r.org} (${r.dates}, ${r.place}): ${r.
 
 Education:
 ${lines(EDUCATION.map(s => `${s.name}: ${s.degree} (${s.dates}, ${s.place})${s.detail ? `. ${s.detail}` : ''}`))}
-Teaching assistant at UCL for ${TEACHING.map(t => `${t.code} (${t.name})`).join(', ')}.
+Teaching assistant at UCL for ${TEACHING.map(t => `${t.code} (${t.name})`).join(', ')}. ${TEACHING_NOTE}
 
 Publications:
 ${lines(PUBLICATIONS.map(p => `"${p.title}" — ${p.authors.join(', ')}. ${p.venue}. ${p.summary}${p.note ? ` ${p.note}` : ''} Links: ${p.links.map(l => l.href).join(', ')}`))}
@@ -49,7 +50,7 @@ ${lines(SKILLS.map(s => `${s.label}: ${s.items}`))}
 Reading now: ${READING.current.map(b => `${b.title} (${b.author})`).join('; ')}.
 Past favorites: ${READING.favorites.map(b => `${b.title} (${b.author})`).join('; ')}.
 
-The site has pages at /about, /projects, /experience, /reading, and /cv (with a PDF resume).
+The site has pages at /about, /projects, /experience, /education, /reading, /cv (with a PDF resume), and /ask (this chat).
 
 RULES
 - Never invent facts that are not listed above. If you don't know, say so plainly and point to email or the relevant page.

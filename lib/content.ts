@@ -21,7 +21,7 @@ export const NOW: { title: string; text: string; href?: string }[] = [
   {
     title: 'Sky Computing Lab',
     text:
-      'My MEng capstone, [Agency](https://github.com/agency-project/Agency) ([paper](https://arxiv.org/abs/2611.12122)), an open-source interposition platform between models and agent harnesses, advised by Alvin Cheung. Also contributing to [SkyRL](https://github.com/skyrl-project/SkyRL) and [Frontier-CS](https://frontier-cs.org).',
+      "My MEng capstone, [Agency](https://github.com/agency-project/Agency) ([paper](https://arxiv.org/abs/2611.12122)), an open-source interposition platform between models and agent harnesses, advised by Alvin Cheung. Also contributing to [SkyRL](https://github.com/skyrl-project/SkyRL), where I shipped day-one FSDP2 support for Qwen4's hybrid-MoE architecture, and to [Frontier-CS](https://frontier-cs.org), extending Agency into evaluation infrastructure for its benchmarks.",
     href: 'https://sky.cs.berkeley.edu',
   },
   {
@@ -299,6 +299,8 @@ export const EDUCATION: School[] = [
     degree: 'Master of Engineering (MEng), EECS',
     dates: '2026 – 2027',
     place: 'Berkeley, CA',
+    detail:
+      'Coursework: CS 289A Machine Learning and CS 280A Computer Vision; in spring, CS 285 Deep Reinforcement Learning and CS 288 Natural Language Processing.',
   },
   {
     name: 'University College London',
@@ -315,6 +317,9 @@ export const EDUCATION: School[] = [
     place: 'Dubai, UAE',
   },
 ]
+
+export const TEACHING_NOTE =
+  "About 50 students per module. I also led machine learning masterclasses and hackathons with UCL's Data Science and Fintech Societies."
 
 export const TEACHING = [
   { code: 'COMP0002', name: 'C' },
