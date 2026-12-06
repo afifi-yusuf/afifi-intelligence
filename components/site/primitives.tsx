@@ -25,17 +25,31 @@ export function Section({ children }: { children: React.ReactNode }) {
   return <section className="mt-14 first:mt-0">{children}</section>
 }
 
+/** Links open in the same tab; visitors who want a new tab can choose one. */
 export function A({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
-  const external = /^https?:/.test(href)
   return (
-    <a
-      href={href}
-      target={external ? '_blank' : undefined}
-      rel={external ? 'noopener noreferrer' : undefined}
-      className={`prose-link ${className ?? ''}`}
-    >
+    <a href={href} className={`prose-link ${className ?? ''}`}>
       {children}
     </a>
+  )
+}
+
+/** Renders text with inline [label](href) links. */
+export function InlineLinks({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/)
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        return m ? (
+          <A key={i} href={m[2]}>
+            {m[1]}
+          </A>
+        ) : (
+          part
+        )
+      })}
+    </>
   )
 }
 

@@ -22,7 +22,7 @@ const mono = IBM_Plex_Mono({
 const SITE_URL = 'https://yusufafifi.com'
 const SITE_TITLE = 'Yusuf Afifi'
 const SITE_DESC =
-  'MEng EECS student at UC Berkeley, researching agent efficiency in the Sky Computing Lab, and research fellow at Future Principle.'
+  'MEng EECS student at UC Berkeley, researching agent efficiency in the Sky Computing Lab; previously a research fellow at Future Principle.'
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -87,9 +87,17 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:px-3 focus:py-2 focus:font-mono focus:text-[13px] focus:text-ink focus:outline focus:outline-2 focus:outline-link-hover"
+        >
+          skip to content
+        </a>
         <div className="mx-auto max-w-[44rem] px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
           <SiteHeader />
-          <main className="pt-10 sm:pt-12">{children}</main>
+          <main id="main" tabIndex={-1} className="pt-10 sm:pt-12 outline-none">
+            {children}
+          </main>
           <SiteFooter />
         </div>
         <Analytics />

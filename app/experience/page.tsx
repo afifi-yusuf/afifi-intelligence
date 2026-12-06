@@ -26,9 +26,17 @@ export default function ExperiencePage() {
           {EXPERIENCE.map(r => (
             <Row key={r.org} dates={r.dates}>
               <h2 className="font-medium leading-snug">
-                {r.title}, {r.href ? <A href={r.href}>{r.org}</A> : r.org}
+                {r.href ? (
+                  <A href={r.href} className="!text-ink hover:!text-link">
+                    {r.org}
+                  </A>
+                ) : (
+                  r.org
+                )}
               </h2>
-              <p className="text-muted text-[0.95rem]">{r.place}</p>
+              <p className="text-muted text-[0.95rem]">
+                {r.title} · {r.place}
+              </p>
               <p className="mt-1.5 text-ink/90">{r.description}</p>
             </Row>
           ))}
@@ -58,7 +66,8 @@ export default function ExperiencePage() {
               <span className="font-mono text-[14px]">{t.code}</span> ({t.name})
             </span>
           ))}
-          .
+          , with about 50 students per module. I also led machine learning masterclasses and hackathons
+          with UCL&apos;s Data Science and Fintech Societies.
         </p>
       </Section>
     </>

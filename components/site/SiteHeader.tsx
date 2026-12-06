@@ -21,7 +21,7 @@ export default function SiteHeader() {
         Yusuf Afifi
       </Link>
       <nav aria-label="Primary">
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[13px]">
+        <ul className="grid grid-cols-[repeat(3,auto)] justify-start gap-x-5 gap-y-1.5 sm:flex sm:flex-wrap sm:gap-x-4 sm:gap-y-1 font-mono text-[13px]">
           {NAV.map(item => {
             const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
             return (

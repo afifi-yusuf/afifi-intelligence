@@ -22,7 +22,7 @@ export default function ProjectsPage() {
                 <span className="font-normal text-muted"> — {p.subtitle}</span>
               </h2>
               <p className="mt-1.5 text-ink/90">{p.description}</p>
-              {p.note && <p className="mt-1 italic text-muted">{p.note}</p>}
+              {p.note && <p className="mt-1.5 text-muted text-[0.95rem]">{p.note}</p>}
               <div className="mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1">
                 <LinkRow links={p.links} />
                 <span className="font-mono text-[12px] text-muted">{p.tags.join(' · ')}</span>

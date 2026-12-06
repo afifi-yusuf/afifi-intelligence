@@ -1,18 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { A, Dir, LinkRow, Section } from '@/components/site/primitives'
+import { A, Dir, InlineLinks, Section } from '@/components/site/primitives'
 import Publications from '@/components/site/Publications'
-import { INTERESTS, NOW, PROFILE, PROJECTS } from '@/lib/content'
+import { INTERESTS, NOW, PROFILE } from '@/lib/content'
 
 export const metadata = {
   alternates: { canonical: '/' },
 }
 
-const SELECTED = ['Agency', 'Warply', 'ReadingStar']
-
 export default function AboutPage() {
-  const selected = PROJECTS.filter(p => SELECTED.includes(p.title))
-
   return (
     <>
       <Section>
@@ -27,17 +23,23 @@ export default function AboutPage() {
                 do research in the{' '}
                 <A href="https://sky.cs.berkeley.edu">Sky Computing Lab</A>{' '}
                 on agent efficiency for production workloads, advised by{' '}
-                <A href="https://people.eecs.berkeley.edu/~akcheung/">Alvin Cheung</A>, and I&apos;m a
-                research fellow at{' '}
-                <A href="https://futureprinciple.com">Future Principle</A>, where I work on RL post-training
-                in prediction market environments.
+                <A href="https://people.eecs.berkeley.edu/~akcheung/">Alvin Cheung</A>. In summer 2026 I was a
+                research fellow at <A href="https://futureprinciple.com">Future Principle</A>, working on RL
+                post-training for forecasting.
               </p>
               <p>
-                My work focuses on{' '}
-                <A href="https://arxiv.org/abs/2610.01955">RL post-training</A>, programmable and
-                efficient <A href="https://github.com/agency-project/agency">agent execution</A>, and
-                optimizing <A href="https://warply.ai">model serving</A>, all toward continual
-                learning.
+                I&apos;m interested in agents that discover their own machinery: what to search for,
+                what to remember, and eventually how to learn. That takes algorithm–system co-design,
+                which makes the system itself learnable, and verifiable proxies, which give agents a
+                hill to climb.
+              </p>
+              <p>
+                So far that has meant{' '}
+                <A href="https://arxiv.org/abs/2610.01955">teaching models to research before they forecast</A>,
+                maximizing intelligence per token with{' '}
+                <A href="https://github.com/agency-project/Agency">Agency</A>, measuring how well frontier
+                models can hand-write LoRAs with <A href="https://loraspace.org">LoRA-Space</A>, and
+                optimizing model serving with <A href="https://warply.ai">Warply</A>.
               </p>
               <p>
                 Before Berkeley I studied Computer Science with a minor in Applied Mathematics at{' '}
@@ -97,19 +99,25 @@ export default function AboutPage() {
       </Section>
 
       <Section>
-        <Dir name="now" />
+        <Dir name="now">
+          <Link href="/projects" className="hover:text-ink transition-colors">
+            all projects →
+          </Link>
+        </Dir>
         <dl className="space-y-3">
           {NOW.map(item => (
-            <div key={item.title} className="grid sm:grid-cols-[9rem_1fr] gap-x-4">
+            <div key={item.title} className="grid sm:grid-cols-[10.5rem_1fr] gap-x-4">
               <dt className="font-medium">
                 {item.href ? <A href={item.href}>{item.title}</A> : item.title}
               </dt>
-              <dd className="text-ink/85">{item.text}</dd>
+              <dd className="text-ink/85">
+                <InlineLinks text={item.text} />
+              </dd>
             </div>
           ))}
         </dl>
         <p className="mt-5 text-muted">
-          Also thinking about: <span className="italic">{INTERESTS.join(', ')}</span>.
+          Also thinking about: <span className="italic">{INTERESTS.join('; ')}</span>.
         </p>
       </Section>
 
@@ -118,26 +126,6 @@ export default function AboutPage() {
         <Publications />
       </Section>
 
-      <Section>
-        <Dir name="selected-projects">
-          <Link href="/projects" className="hover:text-ink transition-colors">
-            all projects →
-          </Link>
-        </Dir>
-        <ul className="space-y-6">
-          {selected.map(p => (
-            <li key={p.title}>
-              <p>
-                <span className="font-medium">{p.title}</span>
-                <span className="text-muted"> — {p.subtitle}</span>
-              </p>
-              <div className="mt-1">
-                <LinkRow links={p.links} />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
     </>
   )
 }

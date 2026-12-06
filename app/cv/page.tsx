@@ -8,7 +8,7 @@ import { RESUME_PDF_DOWNLOAD, RESUME_PDF_HREF } from '@/lib/resume'
 export const metadata: Metadata = {
   title: 'CV',
   description:
-    'CV of Yusuf Afifi: MEng EECS at UC Berkeley, research fellow at Future Principle, previously Amazon Prime Video and Angel Lane Partners.',
+    'CV of Yusuf Afifi: MEng EECS at UC Berkeley; previously Future Principle, Amazon Prime Video, and Angel Lane Partners.',
   alternates: { canonical: '/cv' },
 }
 
@@ -57,7 +57,8 @@ export default function CvPage() {
             <li key={r.org} className="grid sm:grid-cols-[9rem_1fr] gap-x-6">
               <span className="font-mono text-[12.5px] text-muted sm:pt-[0.3rem]">{r.dates}</span>
               <span>
-                {r.title}, <span className="font-medium">{r.org}</span>
+                <span className="font-medium">{r.org}</span>
+                <span className="text-muted"> — {r.title}</span>
               </span>
             </li>
           ))}

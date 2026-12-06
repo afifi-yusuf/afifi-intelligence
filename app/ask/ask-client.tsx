@@ -20,14 +20,18 @@ export default function AskClient() {
   const abortRef = useRef<AbortController | null>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const didRunInitial = useRef(false)
+  const [lastQuestion, setLastQuestion] = useState('')
 
   const ask = useCallback(
     async (question: string) => {
       const q = question.trim()
       if (!q || busy) return
 
-      const history = [...turns.filter(t => !t.error), { role: 'user' as const, content: q }]
-      setTurns([...turns, { role: 'user', content: q }, { role: 'assistant', content: '' }])
+      setLastQuestion(q)
+      // Drop failed exchanges (the question and its error) from both the view and the history
+      const kept = turns.filter((t, i) => !t.error && !(t.role === 'user' && turns[i + 1]?.error))
+      const history = [...kept, { role: 'user' as const, content: q }]
+      setTurns([...kept, { role: 'user', content: q }, { role: 'assistant', content: '' }])
       setInput('')
       setBusy(true)
 
@@ -68,7 +72,16 @@ export default function AskClient() {
         }
         if (!text.trim()) setAnswer('No answer came back. Try rephrasing the question.', true)
       } catch (err) {
-        if (err instanceof Error && err.name === 'AbortError') return
+        if (err instanceof Error && err.name === 'AbortError') {
+          setTurns(prev => {
+            const last = prev[prev.length - 1]
+            if (last?.role === 'assistant' && !last.content) {
+              return [...prev.slice(0, -1), { role: 'assistant', content: 'Stopped.', error: true }]
+            }
+            return prev
+          })
+          return
+        }
         setAnswer("Couldn't reach the server. Check your connection and try again.", true)
       } finally {
         setBusy(false)
@@ -88,6 +101,11 @@ export default function AskClient() {
       ask(q)
     }
   }, [searchParams, ask])
+
+  const stop = () => abortRef.current?.abort()
+
+  // ask() drops the failed exchange before re-asking, so retrying is just asking again
+  const retry = () => ask(lastQuestion)
 
   const reset = () => {
     abortRef.current?.abort()
@@ -115,18 +133,36 @@ export default function AskClient() {
           ))}
         </ul>
       ) : (
-        <ol className="space-y-6" aria-live="polite">
+        <ol className="space-y-6" aria-live="polite" aria-busy={busy}>
           {turns.map((t, i) =>
             t.role === 'user' ? (
-              <li key={i} className="border-l-2 border-gold pl-3 font-medium">
-                {t.content}
+              <li key={i} className="flex gap-2.5 font-medium">
+                <span aria-hidden="true" className="font-mono text-gold select-none">
+                  ›
+                </span>
+                <span className="min-w-0">
+                  <span className="sr-only">You asked: </span>
+                  {t.content}
+                </span>
               </li>
             ) : (
               <li
                 key={i}
                 className={`whitespace-pre-wrap ${t.error ? 'text-muted italic' : 'text-ink/90'}`}
               >
-                {t.content || <span className="font-mono text-[13px] text-muted">thinking…</span>}
+                {t.content || <span className="font-mono text-[13px] text-muted not-italic">thinking…</span>}
+                {t.error && i === turns.length - 1 && lastQuestion && (
+                  <>
+                    {' '}
+                    <button
+                      type="button"
+                      onClick={retry}
+                      className="font-mono text-[12.5px] not-italic text-link hover:text-link-hover cursor-pointer"
+                    >
+                      try again
+                    </button>
+                  </>
+                )}
               </li>
             )
           )}
@@ -151,11 +187,17 @@ export default function AskClient() {
           maxLength={2000}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => {
+            if (e.key === 'Escape' && busy) {
+              e.preventDefault()
+              stop()
+              return
+            }
             if (e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault()
               ask(input)
             }
           }}
+          aria-describedby="ask-hint"
           placeholder={turns.length ? 'Ask a follow-up…' : 'Ask me something…'}
           className="flex-1 min-w-0 resize-none bg-transparent py-2 outline-none placeholder:text-muted [field-sizing:content] max-h-40"
         />
@@ -168,15 +210,22 @@ export default function AskClient() {
         </button>
       </form>
 
-      {turns.length > 0 && (
-        <button
-          type="button"
-          onClick={reset}
-          className="mt-3 font-mono text-[12px] text-muted hover:text-ink transition-colors cursor-pointer"
-        >
-          clear
-        </button>
-      )}
+      <div className="mt-3 flex items-baseline justify-between gap-4 font-mono text-[12px] text-muted">
+        <p id="ask-hint">
+          {busy ? 'Answering… press Esc to stop' : 'Enter to send · Shift+Enter for a new line'}
+        </p>
+        {busy ? (
+          <button type="button" onClick={stop} className="hover:text-ink transition-colors cursor-pointer">
+            stop
+          </button>
+        ) : (
+          turns.length > 0 && (
+            <button type="button" onClick={reset} className="hover:text-ink transition-colors cursor-pointer">
+              clear
+            </button>
+          )
+        )}
+      </div>
     </div>
   )
 }
