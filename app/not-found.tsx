@@ -15,6 +15,7 @@ export default function NotFound() {
           ['/', 'about'],
           ['/projects', 'projects'],
           ['/experience', 'experience'],
+          ['/education', 'education'],
           ['/reading', 'reading'],
           ['/cv', 'cv'],
           ['/ask', 'ask'],

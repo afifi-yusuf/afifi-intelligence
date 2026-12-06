@@ -26,11 +26,9 @@ export default function ReadingPage() {
     <>
       <Section>
         <Dir name="reading" as="h1" />
-        <p className="mb-4 text-muted">Currently reading</p>
+        <h2 className="mb-3 text-muted">Currently reading</h2>
         <Books books={READING.current} />
-      </Section>
-      <Section>
-        <Dir name="favorites" />
+        <h2 className="mt-10 mb-3 text-muted">Past favorites</h2>
         <Books books={READING.favorites} />
       </Section>
     </>

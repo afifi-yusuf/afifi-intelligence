@@ -17,7 +17,7 @@ export default function ProjectsPage() {
         <ol className="space-y-9">
           {PROJECTS.map(p => (
             <li key={p.title}>
-              <h2 className="text-[1.15rem] font-medium leading-snug">
+              <h2 className="text-[1.1rem] font-semibold leading-snug">
                 {p.title}
                 <span className="font-normal text-muted"> — {p.subtitle}</span>
               </h2>

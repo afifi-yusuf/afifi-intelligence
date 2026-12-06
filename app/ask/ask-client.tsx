@@ -92,6 +92,11 @@ export default function AskClient() {
   )
 
   // Deep link from the home page box: /ask?q=...
+  // Lets the little figure on the header line think harder while an answer streams.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('ask:busy', { detail: busy }))
+  }, [busy])
+
   useEffect(() => {
     const q = searchParams.get('q')
     if (q && !didRunInitial.current) {
@@ -137,7 +142,7 @@ export default function AskClient() {
           {turns.map((t, i) =>
             t.role === 'user' ? (
               <li key={i} className="flex gap-2.5 font-medium">
-                <span aria-hidden="true" className="font-mono text-gold select-none">
+                <span aria-hidden="true" className="font-mono text-accent select-none">
                   ›
                 </span>
                 <span className="min-w-0">

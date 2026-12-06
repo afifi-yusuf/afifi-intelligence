@@ -12,10 +12,11 @@ export default function AboutPage() {
   return (
     <>
       <Section>
-        <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:gap-10">
-          <div className="flex-1 min-w-0">
-            <h1 className="text-[2.1rem] leading-tight font-medium tracking-tight">{PROFILE.name}</h1>
-            <p className="mt-1 font-mono text-[13px] text-muted">{PROFILE.tagline}</p>
+        {/* Mobile: photo, intro, links, ask. Desktop: intro and ask on the left; photo and links on the right. */}
+        <div className="hero">
+          <div className="hero-intro min-w-0">
+            <h1 className="text-[2.2rem] lg:text-[2.75rem] leading-[1.05] font-bold tracking-[-0.03em]">{PROFILE.name}</h1>
+            <p className="mt-1.5 font-mono text-[13px] text-muted">{PROFILE.tagline}</p>
 
             <div className="mt-6 space-y-4">
               <p>
@@ -47,44 +48,6 @@ export default function AboutPage() {
                 and Angel Lane Partners.
               </p>
             </div>
-
-            <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[13px]">
-              <li>
-                <A href={`mailto:${PROFILE.email}`}>email</A>
-              </li>
-              {PROFILE.links.map(l => (
-                <li key={l.href}>
-                  <A href={l.href}>{l.label.toLowerCase()}</A>
-                </li>
-              ))}
-              <li>
-                <Link href="/cv" className="prose-link">
-                  cv
-                </Link>
-              </li>
-            </ul>
-
-            {/* Plain GET form: works without JS, /ask picks up ?q= and answers it */}
-            <form
-              action="/ask"
-              className="mt-7 flex items-end gap-3 border-b border-rule focus-within:border-muted transition-colors"
-            >
-              <label htmlFor="home-ask" className="sr-only">
-                Ask an AI version of me
-              </label>
-              <input
-                id="home-ask"
-                name="q"
-                required
-                maxLength={2000}
-                autoComplete="off"
-                placeholder="Ask an AI version of me something…"
-                className="flex-1 min-w-0 bg-transparent py-1.5 outline-none placeholder:text-muted"
-              />
-              <button type="submit" className="shrink-0 pb-2 font-mono text-[13px] text-link cursor-pointer">
-                ask ↵
-              </button>
-            </form>
           </div>
 
           <Image
@@ -93,8 +56,47 @@ export default function AboutPage() {
             width={600}
             height={800}
             priority
-            className="w-36 sm:w-44 h-auto rounded-[3px] shrink-0 border border-rule"
+            className="hero-photo w-36 sm:w-full h-auto rounded-[3px] border border-rule"
           />
+
+          <ul className="hero-links self-start flex flex-wrap gap-x-4 gap-y-1 sm:flex-col sm:gap-y-1.5 font-mono text-[13px]">
+            <li>
+              <A href={`mailto:${PROFILE.email}`}>email</A>
+            </li>
+            {PROFILE.links.map(l => (
+              <li key={l.href}>
+                <A href={l.href}>{l.label.toLowerCase()}</A>
+              </li>
+            ))}
+            <li>
+              <Link href="/cv" className="prose-link">
+                cv
+              </Link>
+            </li>
+            <li className="hidden sm:block mt-2 text-muted">{PROFILE.location}</li>
+          </ul>
+
+          {/* Plain GET form: works without JS, /ask picks up ?q= and answers it */}
+          <form
+            action="/ask"
+            className="hero-ask flex items-end gap-3 border-b border-rule focus-within:border-muted transition-colors"
+          >
+            <label htmlFor="home-ask" className="sr-only">
+              Ask an AI version of me
+            </label>
+            <input
+              id="home-ask"
+              name="q"
+              required
+              maxLength={2000}
+              autoComplete="off"
+              placeholder="Ask an AI version of me something…"
+              className="flex-1 min-w-0 bg-transparent py-1.5 outline-none placeholder:text-muted"
+            />
+            <button type="submit" className="shrink-0 pb-2 font-mono text-[13px] text-link cursor-pointer">
+              ask ↵
+            </button>
+          </form>
         </div>
       </Section>
 
@@ -107,8 +109,14 @@ export default function AboutPage() {
         <dl className="space-y-3">
           {NOW.map(item => (
             <div key={item.title} className="grid sm:grid-cols-[10.5rem_1fr] gap-x-4">
-              <dt className="font-medium">
-                {item.href ? <A href={item.href}>{item.title}</A> : item.title}
+              <dt className="font-semibold">
+                {item.href ? (
+                  <A href={item.href} className="!text-ink hover:!text-link">
+                    {item.title}
+                  </A>
+                ) : (
+                  item.title
+                )}
               </dt>
               <dd className="text-ink/85">
                 <InlineLinks text={item.text} />
@@ -117,7 +125,7 @@ export default function AboutPage() {
           ))}
         </dl>
         <p className="mt-5 text-muted">
-          Also thinking about: <span className="italic">{INTERESTS.join('; ')}</span>.
+          Also thinking about: <span className="text-ink/80">{INTERESTS.join('; ')}</span>.
         </p>
       </Section>
 

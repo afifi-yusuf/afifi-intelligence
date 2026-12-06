@@ -1,4 +1,5 @@
 import { PROFILE } from '@/lib/content'
+import ThemeSwitch from './ThemeSwitch'
 
 /** Section heading styled as a directory: "/projects". */
 export function Dir({
@@ -13,11 +14,21 @@ export function Dir({
   return (
     <div className="flex items-baseline justify-between gap-4 mb-5">
       <Tag className="font-mono text-[14px] font-medium tracking-tight text-ink">
-        <span className="text-gold">/</span>
+        <span className="text-accent">/</span>
         {name}
       </Tag>
       {children && <div className="font-mono text-[12px] text-muted">{children}</div>}
     </div>
+  )
+}
+
+/** A dated row: dates in a narrow mono column, content beside them. */
+export function Row({ dates, children }: { dates: string; children: React.ReactNode }) {
+  return (
+    <li className="grid sm:grid-cols-[9rem_1fr] gap-x-6 gap-y-0.5">
+      <span className="font-mono text-[12.5px] text-muted sm:pt-[0.3rem]">{dates}</span>
+      <div>{children}</div>
+    </li>
   )
 }
 
@@ -71,11 +82,14 @@ export function LinkRow({ links }: { links: { label: string; href: string }[] })
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20 pt-5 border-t border-rule font-mono text-[12px] text-muted flex flex-wrap justify-between gap-2">
+    <footer className="mt-20 pt-5 border-t border-rule font-mono text-[12px] text-muted flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
       <span>{PROFILE.location}</span>
-      <a href={`mailto:${PROFILE.email}`} className="hover:text-ink transition-colors">
-        {PROFILE.email}
-      </a>
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-3">
+        <a href={`mailto:${PROFILE.email}`} className="hover:text-ink transition-colors">
+          {PROFILE.email}
+        </a>
+        <ThemeSwitch />
+      </div>
     </footer>
   )
 }

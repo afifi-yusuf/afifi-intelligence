@@ -1,23 +1,26 @@
 import type { Metadata, Viewport } from 'next'
-import { Newsreader, IBM_Plex_Mono } from 'next/font/google'
+import { Schibsted_Grotesk, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import SiteHeader from '@/components/site/SiteHeader'
 import { SiteFooter } from '@/components/site/primitives'
 import './globals.css'
 
-const serif = Newsreader({
+const sans = Schibsted_Grotesk({
   subsets: ['latin'],
-  variable: '--font-newsreader',
+  variable: '--font-schibsted',
   style: ['normal', 'italic'],
   display: 'swap',
 })
 
-const mono = IBM_Plex_Mono({
+const mono = Geist_Mono({
   subsets: ['latin'],
   weight: ['400', '500'],
-  variable: '--font-plex-mono',
+  variable: '--font-geist-mono',
   display: 'swap',
 })
+
+/** Runs before paint so a saved light/dark choice never flashes the other theme. */
+const THEME_SCRIPT = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`
 
 const SITE_URL = 'https://yusufafifi.com'
 const SITE_TITLE = 'Yusuf Afifi'
@@ -28,8 +31,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbfaf6' },
-    { media: '(prefers-color-scheme: dark)', color: '#131312' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0b' },
   ],
 }
 
@@ -79,8 +82,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -89,11 +93,11 @@ export default function RootLayout({
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-paper focus:px-3 focus:py-2 focus:font-mono focus:text-[13px] focus:text-ink focus:outline focus:outline-2 focus:outline-link-hover"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-surface focus:px-3 focus:py-2 focus:font-mono focus:text-[13px] focus:text-ink focus:outline focus:outline-2 focus:outline-link-hover"
         >
           skip to content
         </a>
-        <div className="mx-auto max-w-[44rem] px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
+        <div className="mx-auto max-w-[44rem] lg:max-w-[52rem] px-4 sm:px-6 pt-8 sm:pt-12 pb-10">
           <SiteHeader />
           <main id="main" tabIndex={-1} className="pt-10 sm:pt-12 outline-none">
             {children}

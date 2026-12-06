@@ -57,7 +57,7 @@ export default function CvPage() {
             <li key={r.org} className="grid sm:grid-cols-[9rem_1fr] gap-x-6">
               <span className="font-mono text-[12.5px] text-muted sm:pt-[0.3rem]">{r.dates}</span>
               <span>
-                <span className="font-medium">{r.org}</span>
+                <span className="font-semibold">{r.org}</span>
                 <span className="text-muted"> — {r.title}</span>
               </span>
             </li>
@@ -66,13 +66,17 @@ export default function CvPage() {
       </Section>
 
       <Section>
-        <Dir name="education" />
+        <Dir name="education">
+          <Link href="/education" className="hover:text-ink transition-colors">
+            details →
+          </Link>
+        </Dir>
         <ul className="space-y-2">
           {EDUCATION.map(s => (
             <li key={s.name} className="grid sm:grid-cols-[9rem_1fr] gap-x-6">
               <span className="font-mono text-[12.5px] text-muted sm:pt-[0.3rem]">{s.dates}</span>
               <span>
-                <span className="font-medium">{s.name}</span>
+                <span className="font-semibold">{s.name}</span>
                 <span className="text-muted"> — {s.degree}</span>
               </span>
             </li>

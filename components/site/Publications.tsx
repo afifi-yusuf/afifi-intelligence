@@ -7,7 +7,7 @@ export default function Publications({ summaries = true }: { summaries?: boolean
     <ol className="space-y-7">
       {PUBLICATIONS.map(p => (
         <li key={p.title}>
-          <h3 className="font-medium leading-snug">
+          <h3 className="font-semibold leading-snug">
             <A href={p.links[0].href} className="!text-ink hover:!text-link">
               {p.title}
             </A>
@@ -17,14 +17,14 @@ export default function Publications({ summaries = true }: { summaries?: boolean
               <span key={name}>
                 {i > 0 && ', '}
                 {name === PROFILE.name ? (
-                  <span className="underline decoration-gold decoration-2 underline-offset-[3px]">{name}</span>
+                  <span className="underline decoration-accent decoration-2 underline-offset-[3px]">{name}</span>
                 ) : (
                   <span className="text-muted">{name}</span>
                 )}
               </span>
             ))}
           </p>
-          <p className="italic text-[0.95rem]">{p.venue}</p>
+          <p className="text-[0.95rem]">{p.venue}</p>
           {summaries && <p className="mt-1.5 text-ink/85">{p.summary}</p>}
           {summaries && p.note && <p className="mt-1 text-muted text-[0.95rem]">{p.note}</p>}
           <div className="mt-2">

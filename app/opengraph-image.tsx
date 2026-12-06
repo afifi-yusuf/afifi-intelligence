@@ -4,11 +4,11 @@ export const alt = 'Yusuf Afifi — MEng EECS, UC Berkeley · Sky Computing Lab'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-const PAPER = '#fbfaf6'
-const INK = '#1d1c1a'
-const MUTED = '#6e6a62'
-const RULE = '#e6e2d9'
-const GOLD = '#c99a2e'
+const PAPER = '#ffffff'
+const INK = '#0a0a0a'
+const MUTED = '#6b6b6b'
+const RULE = '#e5e5e5'
+const GOLD = '#d4351c'
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -23,7 +23,7 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 96px',
-          fontFamily: 'Georgia, serif',
+          fontFamily: 'sans-serif',
         }}
       >
         <div style={{ display: 'flex', gap: 28, fontSize: 26, color: MUTED, fontFamily: 'monospace' }}>
@@ -36,7 +36,7 @@ export default function OpenGraphImage() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 112, lineHeight: 1.05, letterSpacing: '-0.02em' }}>Yusuf Afifi</div>
+          <div style={{ fontSize: 112, lineHeight: 1.05, letterSpacing: '-0.035em', fontWeight: 700 }}>Yusuf Afifi</div>
           <div style={{ fontSize: 38, color: MUTED, marginTop: 20 }}>
             MEng EECS, UC Berkeley · Sky Computing Lab
           </div>
