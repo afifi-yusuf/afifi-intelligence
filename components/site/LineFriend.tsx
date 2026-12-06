@@ -9,7 +9,8 @@ import { useEffect, useRef, useState } from 'react'
  * fishing on /about, typing on /projects, coffee on /experience, holding his
  * diploma on /education, reading on /reading, holding up his CV on /cv, and
  * thinking on /ask (faster while the AI answers). Change pages and he walks over. Move a mouse over the header
- * and he chases it, then wanders back. He wears a cap in the site's accent
+ * and he chases it, then wanders back. Sneak up behind him and he jumps, runs
+ * off, and stops to look back. He wears a cap in the site's accent
  * color (a mortarboard on /education) and tips it when you hover over him.
  * Click him and he tosses it up and catches it on his head; he does that on
  * his own now and then too. Click three times quickly for a backflip that
@@ -21,7 +22,7 @@ type Activity = 'fish' | 'type' | 'coffee' | 'graduate' | 'read' | 'present' | '
 type HatKind = 'cap' | 'board'
 /** What's on his head: which hat, and a counter that replays the toss when it changes. */
 type HatState = { kind: HatKind; toss: number; tossing: boolean } | null
-type Pose = 'sit' | 'stand' | 'walk'
+type Pose = 'sit' | 'stand' | 'walk' | 'run'
 type Pt = [number, number]
 
 const ACTIVITY: Record<string, Activity> = {
@@ -40,6 +41,9 @@ const LINE_Y = 34 // where the header rule falls in the drawing
 const FIG_W = VIEW_W
 const SPEED = 42 // px per second: an amble, not a sprint
 const CHASE_MS = 2400 // how long he keeps chasing after the mouse goes still
+const RUN_SPEED = 150 // px per second when something sneaks up behind him
+const RUN_DIST = 120 // how far he bolts before stopping to look back
+const SNEAK = 56 // how close behind him the cursor has to get
 
 // Upright frames: front foot, back foot, front hand, back hand, body bob
 type Frame = [Pt, Pt, Pt, Pt, number]
@@ -51,6 +55,14 @@ const WALK: Frame[] = [
   [[14.4, FOOT], [17.8, 31.6], [17.8, 21], [14.2, 21], 0.6],
 ]
 const STAND: Frame = [[18.4, FOOT], [13.6, FOOT], [13, 20.8], [19, 20.8], 0]
+// Running: longer stride, a foot off the ground, arms pumping; drawn leaning forward.
+const RUN: Frame[] = [
+  [[22.4, 32.4], [10.2, 31.6], [11.4, 18.2], [21.4, 16.8], -0.6],
+  [[17.2, FOOT], [10.8, 27.4], [12.6, 19.6], [20.2, 17.4], 0.4],
+  [[10.2, 31.6], [22.4, 32.4], [21.4, 16.8], [11.4, 18.2], -0.6],
+  [[10.8, 27.4], [17.2, FOOT], [20.2, 17.4], [12.6, 19.6], 0.4],
+]
+const RUN_LEAN = 2.2
 
 const seg = (a: Pt, b: Pt) => `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`
 
@@ -64,9 +76,19 @@ function Hat({ cx, cy, tilt = 0, hat }: { cx: number; cy: number; tilt?: number;
   const shape =
     hat.kind === 'board' ? (
       <>
-        <path className="lf-crown" d={`M${cx - 3.3} ${cy - 1}L${cx - 3.1} ${cy - 3.6}L${cx + 3.1} ${cy - 3.6}L${cx + 3.3} ${cy - 1}Z`} />
-        <path className="lf-crown" d={`M${cx - 6.2} ${cy - 4.4}L${cx} ${cy - 6.6}L${cx + 6.2} ${cy - 4.4}L${cx} ${cy - 2.4}Z`} />
-        <path className="lf-tassel" d={`M${cx} ${cy - 4.5}L${cx + 4.8} ${cy - 3.4}L${cx + 5.2} ${cy + 1}`} strokeWidth="0.8" />
+        <path
+          className="lf-crown"
+          d={`M${cx - 3.3} ${cy - 1}L${cx - 3.1} ${cy - 3.6}L${cx + 3.1} ${cy - 3.6}L${cx + 3.3} ${cy - 1}Z`}
+        />
+        <path
+          className="lf-crown"
+          d={`M${cx - 6.2} ${cy - 4.4}L${cx} ${cy - 6.6}L${cx + 6.2} ${cy - 4.4}L${cx} ${cy - 2.4}Z`}
+        />
+        <path
+          className="lf-tassel"
+          d={`M${cx} ${cy - 4.5}L${cx + 4.8} ${cy - 3.4}L${cx + 5.2} ${cy + 1}`}
+          strokeWidth="0.8"
+        />
       </>
     ) : (
       <>
@@ -81,15 +103,25 @@ function Hat({ cx, cy, tilt = 0, hat }: { cx: number; cy: number; tilt?: number;
   )
 }
 
-function Upright({ frame, lost = false, hat }: { frame: Frame; lost?: boolean; hat: HatState }) {
+function Upright({
+  frame,
+  lost = false,
+  lean = 0,
+  hat,
+}: {
+  frame: Frame
+  lost?: boolean
+  lean?: number
+  hat: HatState
+}) {
   const [front, back, handA, handB, bob] = frame
   const hip: Pt = [16, 22.6 + bob]
-  const shoulder: Pt = [16, 14 + bob]
+  const shoulder: Pt = [16 + lean * 0.55, 14 + bob]
   return (
     <>
-      <circle cx="16" cy={6.8 + bob} r="3.6" />
-      <Hat cx={16} cy={6.8 + bob} hat={hat} />
-      <path d={seg([16, 10.4 + bob], hip)} />
+      <circle cx={16 + lean} cy={6.8 + bob} r="3.6" />
+      <Hat cx={16 + lean} cy={6.8 + bob} hat={hat} />
+      <path d={seg([16 + lean * 0.8, 10.4 + bob], hip)} />
       <path className="lf-far" d={seg(hip, back)} />
       <path d={seg(hip, front)} />
       <path className="lf-far" d={seg(shoulder, handB)} />
@@ -237,6 +269,7 @@ export default function LineFriend() {
     kind: 'hop',
   })
   const [busy, setBusy] = useState(false)
+  const [alarm, setAlarm] = useState(false)
   const [still, setStill] = useState(false)
   const clicks = useRef<number[]>([])
   const posRef = useRef(0)
@@ -284,7 +317,14 @@ export default function LineFriend() {
 
     let pos = spotRef.current ?? 0
     let chase: number | null = null
+    let cursor: number | null = null // raw cursor x, relative to the header
     let lastSeen = 0
+    // Startled: a beat of surprise, a run, then a look back over his shoulder.
+    let startleUntil = 0
+    let fleeTo: number | null = null
+    let lookBackUntil = 0
+    let calmAt = 0
+    let wasBehind = false
     let raf = 0
     let prev = performance.now()
     let currentPose: Pose = 'sit'
@@ -300,7 +340,8 @@ export default function LineFriend() {
       if (e.pointerType !== 'mouse') return
       const r = header.getBoundingClientRect()
       if (e.clientY < r.top - 16 || e.clientY > r.bottom + 72) return
-      chase = Math.min(Math.max(e.clientX - r.left - FIG_W / 2, 0), header.clientWidth - FIG_W)
+      cursor = e.clientX - r.left
+      chase = Math.min(Math.max(cursor - FIG_W / 2, 0), header.clientWidth - FIG_W)
       lastSeen = performance.now()
     }
 
@@ -329,6 +370,69 @@ export default function LineFriend() {
         raf = requestAnimationFrame(tick)
         return
       }
+      const face = (d: 1 | -1) => {
+        facingRef.current = d
+        setFacing(d)
+      }
+
+      // Sneak up behind him and he jumps, then runs for it.
+      if (!cap.off && fleeTo === null && now >= startleUntil && now >= lookBackUntil) {
+        const dx = cursor === null ? 0 : cursor - (pos + FIG_W / 2)
+        const facingDir = currentPose === 'sit' ? 1 : facingRef.current
+        const behind =
+          cursor !== null &&
+          now - lastSeen < 300 &&
+          Math.abs(dx) >= 12 &&
+          Math.abs(dx) <= SNEAK &&
+          Math.sign(dx) === -facingDir
+        if (behind && !wasBehind && now >= calmAt) {
+          const to = Math.min(Math.max(pos + facingDir * RUN_DIST, 0), header.clientWidth - FIG_W)
+          startleUntil = now + 320
+          // Backed into a corner, he just jumps and spins round to face it.
+          fleeTo = Math.abs(to - pos) >= 40 ? to : null
+          if (fleeTo === null) {
+            face(facingDir === 1 ? -1 : 1)
+            lookBackUntil = startleUntil + 900
+            calmAt = lookBackUntil + 1800
+          }
+          setAlarm(true)
+          setTrick(t => ({ n: t.n + 1, kind: 'hop' }))
+        }
+        wasBehind = behind
+      }
+      if (now < startleUntil) {
+        setPoseOnce('stand')
+        raf = requestAnimationFrame(tick)
+        return
+      }
+      if (fleeTo !== null) {
+        const gap = fleeTo - pos
+        if (Math.abs(gap) > 1) {
+          const dir = gap > 0 ? 1 : -1
+          pos += dir * Math.min(Math.abs(gap), RUN_SPEED * dt)
+          posRef.current = pos
+          face(dir)
+          setX(pos)
+          setPoseOnce('run')
+          setFrame(Math.floor(now / 85) % RUN.length)
+        } else {
+          // Safe. Turn round and see what that was.
+          fleeTo = null
+          lookBackUntil = now + 1100
+          calmAt = lookBackUntil + 1800
+          face(facingRef.current === 1 ? -1 : 1)
+          setAlarm(false)
+        }
+        raf = requestAnimationFrame(tick)
+        return
+      }
+      if (now < lookBackUntil) {
+        setPoseOnce('stand')
+        raf = requestAnimationFrame(tick)
+        return
+      }
+      setAlarm(false)
+
       // Cap on the ground beats everything: he goes and gets it.
       const target = cap.off ? cap.x - FIG_W / 2 : (chase ?? spot)
       const gap = target - pos
@@ -456,12 +560,20 @@ export default function LineFriend() {
               </g>
             ) : (
               <Upright
-                frame={pose === 'walk' ? WALK[frame] : STAND}
+                frame={pose === 'walk' ? WALK[frame] : pose === 'run' ? RUN[frame] : STAND}
+                lean={pose === 'run' ? RUN_LEAN : 0}
                 lost={pose === 'sit' && activity === 'lost'}
                 hat={hat}
               />
             )}
           </g>
+          {alarm && (
+            // Startled: a "!" on the side the cursor came from.
+            <g transform={`translate(${face === 1 ? 0 : 18} 0)`}>
+              <path d="M6.4 0.8v4.6" strokeWidth="1.4" />
+              <circle className="lf-bang" cx="6.4" cy="7.4" r="0.7" />
+            </g>
+          )}
           {pose === 'sit' && activity === 'lost' && (
             // Outside the flipped group so the question mark always reads the right way round.
             <g transform={`translate(${face === 1 ? 0 : -14.8} 0)`}>

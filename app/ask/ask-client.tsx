@@ -131,7 +131,7 @@ export default function AskClient() {
                 className="text-left text-muted hover:text-ink transition-colors cursor-pointer"
               >
                 <span>[</span>
-                <span className="text-link underline decoration-1 underline-offset-[0.18em] decoration-link/35">{s}</span>
+                <span className="text-ink underline decoration-1 underline-offset-[0.18em] decoration-accent/70">{s}</span>
                 <span>]</span>
               </button>
             </li>

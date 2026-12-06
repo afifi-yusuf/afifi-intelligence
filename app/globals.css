@@ -139,6 +139,7 @@
 }
 .line-friend .lf-fill { fill: var(--surface); }
 .line-friend .lf-dot { fill: currentColor; stroke: none; }
+.line-friend .lf-bang { fill: currentColor; stroke: none; }
 .line-friend .lf-far { opacity: 0.55; }
 .line-friend .lf-cap { stroke: var(--accent); }
 .line-friend .lf-tassel,
@@ -227,9 +228,9 @@
 
 /* Inline prose links */
 .prose-link {
-  color: var(--link);
+  color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
   transition: color 120ms ease, text-decoration-color 120ms ease;
