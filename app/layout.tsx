@@ -42,10 +42,10 @@ export const metadata: Metadata = {
   description: SITE_DESC,
   icons: {
     icon: [
-      { url: '/favicon-32.png?v=3', type: 'image/png', sizes: '32x32' },
-      { url: '/icon-192.png?v=3', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon-32.png?v=4', type: 'image/png', sizes: '32x32' },
+      { url: '/icon-192.png?v=4', type: 'image/png', sizes: '192x192' },
     ],
-    apple: '/apple-icon-180.png?v=3',
+    apple: '/apple-icon-180.png?v=4',
   },
   openGraph: {
     title: SITE_TITLE,
